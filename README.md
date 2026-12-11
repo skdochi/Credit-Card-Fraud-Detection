@@ -1,6 +1,6 @@
 # Credit Card Fraud Detection
 
-A machine learning project that detects fraudulent credit card transactions, built for [DevUP].
+A machine learning project that detects fraudulent credit card transactions, built for [DevUp].
 
 ## Problem
 
