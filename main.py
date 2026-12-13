@@ -66,17 +66,23 @@ print(classification_report(y_train, rf_train_predictions))
 lr_train_predictions = model.predict(x_train)
 print(classification_report(y_train, lr_train_predictions))
 
-rf2 = RandomForestClassifier(n_estimators=100, max_depth=8, class_weight="balanced", random_state=42, n_jobs=-1)
-rf2.fit(x_train, y_train)
+from sklearn.model_selection import GridSearchCV, StratifiedKFold
+
+grid = GridSearchCV(
+    RandomForestClassifier(n_estimators=100, class_weight="balanced",
+                           random_state=42, n_jobs=-1),
+    param_grid={"max_depth": [4, 6, 8, 12]},
+    scoring="average_precision",
+    cv=StratifiedKFold(n_splits=3, shuffle=True, random_state=42),
+)
+grid.fit(x_train, y_train)
+
+print("Best depth:", grid.best_params_)
+print("CV score per depth:", grid.cv_results_["mean_test_score"].round(3))
+
+best_rf = grid.best_estimator_
 
 print("TRAIN:")
-print(classification_report(y_train, rf2.predict(x_train)))
+print(classification_report(y_train, best_rf.predict(x_train)))
 print("TEST:")
-print(classification_report(y_test, rf2.predict(x_test)))
-
-for d in [4, 6, 8, 12]:
-    m = RandomForestClassifier(n_estimators=100, max_depth=d, class_weight="balanced", random_state=42, n_jobs=-1)
-    m.fit(x_train, y_train)
-    tr = classification_report(y_train, m.predict(x_train), output_dict=True)["1"]["recall"]
-    te = classification_report(y_test, m.predict(x_test), output_dict=True)["1"]["recall"]
-    print("depth", d, "| train recall", round(tr, 2), "| test recall", round(te, 2))
+print(classification_report(y_test, best_rf.predict(x_test)))
