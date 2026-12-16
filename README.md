@@ -52,7 +52,7 @@ For each model, I compared its recall on the training data with its recall on th
 
 The unrestricted Random Forest overfits. To reduce this, I trained the forest with different tree depths:
 
-| max_depth | Train recall | Test recall | Gap |
+| Max depth | Train recall | Test recall | Gap |
 |---|---|---|---|
 | 4 | 0.89 | 0.82 | 0.07 |
 | 6 | 0.92 | 0.80 | 0.12 |
@@ -70,7 +70,7 @@ Deeper trees memorise more: train recall rises while test recall falls. Shallowe
 ## How to run
 
 1. Download `creditcard.csv` from the Kaggle link above.
-2. Open `[NOTEBOOK FILE NAME].ipynb` in Google Colab.
+2. Open `creditcardfrauddetection.ipynb` in Google Colab.
 3. Upload `creditcard.csv` and run all cells.
 
 Libraries: pandas, scikit-learn.
